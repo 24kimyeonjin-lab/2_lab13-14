@@ -1,4 +1,4 @@
-# 2_lab13
+<!-- # 2_lab13
 [환경 설정]
 
 1. github.com에 본인 github ID로 로그인하세요. 
@@ -53,4 +53,4 @@ git pull --rebase: 원격 커밋 위에 로컬 커밋
 git add . && git rebase --continue: 충돌 발생 시 재배치
 
 git push
-
+ -->
