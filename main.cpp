@@ -1,19 +1,49 @@
-// 2. dayOfYear.h: 지난 실습에서 만든 클래스에 다음을 추가
-// -print함수를 가상으로 
-// -가상소멸자
+#include "date.h"
+#include <memory>
+#include <vector>
 
 
-// 3. date.h: 지난 실습에서 만든 클래스를 이용
-// -print함수를 가상으로 
+int main()
+{
+    using namespace KimYeonjin2693058;
+    date d{2026, 12, 3}; d.print();
+    dayOfYear c{d}; c.print();
+    std::cout << std::endl;
+
+    date* dPtr{&d}; dPtr->print();
+    dayOfYear* cPtr{dPtr}; cPtr->print();
+    std::cout << std::endl;
+
+    dayOfYear* bPtr{ new date{2026, 12, 14 } }; bPtr->print();
+    std::unique_ptr<dayOfYear> uPtr{std::make_unique<date>(2026, 12, 25)};uPtr->print();
+    std::cout << std::endl;
+
+    std::vector<dayOfYear> vd;
+    vd.push_back(c);
+    vd.push_back(d);
+    for (const auto& vi : vd) vi.print();
+    std::cout << std::endl;
+
+    std::vector<dayOfYear*> vp;
+    vp.push_back(dPtr);
+    vp.push_back(cPtr);
+    vp.push_back(bPtr);
+    for (const auto& vi : vp) vi->print();
+    std::cout << std::endl;
+
+    std::vector<std::unique_ptr<dayOfYear>> vs;
+    vs.push_back(std::move(uPtr));
+    vs.push_back(std::make_unique<dayOfYear>(12,3));
+    for (const auto& vi : vs) vi->print();
+    std::cout << std::endl;
+
+    delete bPtr;
+    return 0;
+}
 
 
-// 4. main.cpp: 테스트
-// -slicing problem
-// date 객체를 원하는 값으로 초기화하여 선언한 후 print함수 호출
-// dayOfYear 객체를 date 객체로 초기화하여 선언한 후 print함수 호출
-// -slicing problem defeated (pointer)
-// date 객체를 가리키는 포인터변수 선언한 후 print함수 호출
-// dayOfYear을 가리키는 포인터변수를 선언, date 객체를 가리키는 포인터변수를 할당 후 print함수 호출
+
+
 // -slicing problem defeated (dynamic)
 // dayOfYear을 가리키는 포인터변수를 선언, date으로 동적할당, print함수 호출, 동적할당 해제
 // -slicing problem defeated (smart pointer)

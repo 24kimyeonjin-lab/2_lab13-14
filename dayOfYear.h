@@ -1,6 +1,10 @@
 #pragma once
 #include <iostream>
 
+// 2. dayOfYear.h: 지난 실습에서 만든 클래스에 다음을 추가
+// -print함수를 가상으로 
+// -가상소멸자
+
 namespace KimYeonjin2693058
 {
     const int daysInMonth[13]{0,31,28,31,30,31,30,31,31,30,31,30,31};    
@@ -59,7 +63,7 @@ namespace KimYeonjin2693058
         void setMonth(int m) {month = m; testMonth();}
         void setDay(int d) {day = d; testDay();}
         
-        void print(std::ostream& os = std::cout) const
+        virtual void print(std::ostream& os = std::cout) const
         {//std::cout --> os
             switch(month)
             {
@@ -79,46 +83,21 @@ namespace KimYeonjin2693058
             os.fill('0');os.width(2);
             os << day << "\n";
         }
+    
         friend std::ostream& operator<<(std::ostream& os, const dayOfYear& d)
         {
             d.print(os);
             return os;
         }
+
+
+        
         int getMonth() const {return month;}
         int getDay() const {return day;}
-        dayOfYear& operator++() 
-        {
-            ++day; updateDay();            
-            return *this;
-        }
-        dayOfYear operator++(int)
-        {   
-            dayOfYear temp{*this};
-            ++(*this);//or// day++; updateDay();   
-            return temp;
-        }
+        virtual ~dayOfYear(){}
+
         
-        dayOfYear& operator +=(int d)
-        {
-            day +=  d;updateDay();
-            return *this;
-        }
 
-        friend bool operator==(const dayOfYear& d1, const dayOfYear& d2)
-        {
-            return d1.month == d2.month && d1.day == d2.day;
-        }
-
-        // dayOfYear operator +=(int d)
-        // {
-        //     this->day + d;
-        //     return *this;
-        // }    
-
-        dayOfYear operator+(int d)
-        {
-            return (*this)+=d;
-        }
     };
 
 }

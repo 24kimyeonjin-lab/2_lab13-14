@@ -1,4 +1,7 @@
+#pragma once
 #include "dayOfYear.h"
+// 3. date.h: 지난 실습에서 만든 클래스를 이용
+// -print함수를 가상으로 
 
 namespace KimYeonjin2693058
 {
@@ -17,7 +20,7 @@ namespace KimYeonjin2693058
         date(int y= 2026, int m = 1, int d = 1):dayOfYear{m,d},year{y}{testYear();}
         int getYear() const {return year;}
         void setYear(int y) {year = y; testYear();}
-        void print(std::ostream& os = std::cout) const
+        void print(std::ostream& os = std::cout) const override
         {
             os.width(4);os << year << ", ";
             dayOfYear::print(os);
